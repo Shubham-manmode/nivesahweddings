@@ -1,0 +1,5 @@
+src/assets/DSC01846.dng filter=lfs diff=lfs merge=lfs -text
+src/assets/PPP07785.dng filter=lfs diff=lfs merge=lfs -text
+src/assets/PPP07871.dng filter=lfs diff=lfs merge=lfs -text
+src/assets/PSC07098.dng filter=lfs diff=lfs merge=lfs -text
+src/assets/PSC07522.dng filter=lfs diff=lfs merge=lfs -text
