@@ -37,6 +37,7 @@ import heroCard2 from "@/assets/optimized/PSC09938 (1)-01.webp";
 import heroCard3 from "@/assets/optimized/4N5A3979.webp";
 import nivesahLogo from "@/assets/optimized/Nivesah 4K-3.webp";
 import { COUPLE_STORIES } from "@/lib/couple-stories";
+import { FAQS, SERVICE_DETAILS } from "@/lib/site-content";
 import insta1 from "@/assets/optimized/PSC09943.webp";
 import insta2 from "@/assets/optimized/DSC09821_edit.webp";
 import insta3 from "@/assets/optimized/SMC08424 (2).webp";
@@ -1109,56 +1110,45 @@ function InstagramShowcase() {
   );
 }
 
-const SERVICES = [
-  {
+const SERVICE_VISUALS = {
+  "Wedding Photography": {
     icon: Camera,
-    title: "Wedding Photography",
-    desc: "Editorial portraits, quiet moments and the frames in between.",
     image: insta1,
   },
-  {
+  "Wedding Cinematic Shoot": {
     icon: Film,
-    title: "Wedding Cinematic Shoot",
-    desc: "Feature-length films and ceremony reels, graded for the screen.",
     image: cinematographyCard,
   },
-  {
+  "Pre-Wedding Shoots": {
     icon: Heart,
-    title: "Pre-Wedding Shoots",
-    desc: "Intimate narratives across handpicked locations.",
     image: insta4,
   },
-  {
+  "Destination Weddings": {
     icon: Aperture,
-    title: "Destination Weddings",
-    desc: "Full-coverage production for ceremonies beyond city limits.",
     image: insta2,
   },
-  {
+  "Corporate Photo & Film": {
     icon: Sparkles,
-    title: "Corporate Photo & Film",
-    desc: "Executive portraits, event coverage and brand visual content.",
     image: insta5,
   },
-  {
+  "Luxury Albums": {
     icon: BookOpen,
-    title: "Luxury Albums",
-    desc: "Hand-bound archival albums, printed for generations.",
     image: insta6,
   },
-  {
+  "Curated Portrait Sessions": {
     icon: Scissors,
-    title: "Curated Portrait Sessions",
-    desc: "Styled sessions for milestones that deserve their own frame.",
     image: insta10,
   },
-  {
+  "Event Planning & Direction": {
     icon: CalendarCheck,
-    title: "Event Planning & Direction",
-    desc: "On-ground coordination so the day runs as designed.",
     image: insta8,
   },
-] as const;
+} as const;
+
+const SERVICES = SERVICE_DETAILS.map((service) => ({
+  ...service,
+  ...SERVICE_VISUALS[service.title],
+}));
 
 function Services({
   onSelectService,
@@ -1204,8 +1194,9 @@ function Services({
         </div>
 
         <div className="relative grid grid-cols-1 gap-px bg-border/60 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
-          {SERVICES.map(({ icon: Icon, title, desc }, i) => (
+          {SERVICES.map(({ id, icon: Icon, title, desc }, i) => (
             <button
+              id={id}
               key={title}
               type="button"
               onClick={() => onSelectService(title)}
@@ -1713,29 +1704,6 @@ function Testimonials() {
   );
 }
 
-const FAQS = [
-  {
-    q: "What services do you provide?",
-    a: "We provide wedding photography, candid wedding photography, wedding cinematography, pre-wedding shoots, bridal portraits, couple portraits, cinematic wedding films, luxury wedding albums, professional photo editing, and complete wedding event planning.",
-  },
-  {
-    q: "Do you cover destination weddings?",
-    a: "Yes, we cover destination wedding photography and destination wedding cinematography across India and for international celebrations. Travel, stay, and production logistics are shared clearly in your custom wedding package.",
-  },
-  {
-    q: "Can we customize packages?",
-    a: "Yes. Our custom wedding photography packages are tailored to your guest count, rituals, venues, coverage style, wedding film needs, album preferences, and overall creative vision.",
-  },
-  {
-    q: "How early should we book?",
-    a: "We recommend booking your wedding photographer and wedding cinematographer 6 to 9 months in advance. Premium wedding dates in peak season and popular destination wedding weekends are usually reserved even earlier.",
-  },
-  {
-    q: "Do you provide albums and wedding films?",
-    a: "Yes, we deliver luxury wedding albums, hand-bound archival photo books, cinematic wedding films, wedding teaser reels, highlight trailers, and full ceremony edits designed for timeless storytelling.",
-  },
-];
-
 function ContactAndFaq({
   selectedService,
   onSelectService,
@@ -1861,7 +1829,7 @@ function ContactAndFaq({
   return (
     <section id="contact" ref={ref} className="bg-ivory py-10 lg:py-16">
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
-        <div className="lg:col-span-6" data-reveal>
+        <div id="faq" className="lg:col-span-6" data-reveal>
           <div className="flex items-center gap-4 mb-6">
             <span className="hairline" />
             <span className="eyebrow">Frequently Asked</span>

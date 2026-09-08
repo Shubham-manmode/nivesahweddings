@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nivesahweddings.in/sitemap.xml
+Sitemap: https://www.nivesahweddings.in/sitemap.xml
